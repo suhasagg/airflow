@@ -119,6 +119,7 @@ waits for the result, use that vendor's provider.
     Agent frameworks <frameworks/index>
     Document and RAG pipelines <rag_pipelines>
     Reliability and operations <operations>
+    HydraDB experience retrieval <hydradb_experience>
 
 .. toctree::
     :titlesonly:
