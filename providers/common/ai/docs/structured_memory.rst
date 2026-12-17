@@ -27,14 +27,20 @@ context before an agent task and persist reviewed results after it.
 
     from dataclasses import asdict
     from airflow.providers.common.ai.utils.structured_memory import (
-        MemoryRecord, SqliteStructuredMemory,
+        MemoryRecord,
+        SqliteStructuredMemory,
     )
 
     store = SqliteStructuredMemory("/opt/airflow/memory/triage.db", "sales")
-    store.remember(MemoryRecord(
-        "run-2026-12-16", "episodic", "Orders input arrived late.",
-        "daily_orders.extract", 1797379200,
-    ))
+    store.remember(
+        MemoryRecord(
+            "run-2026-12-16",
+            "episodic",
+            "Orders input arrived late.",
+            "daily_orders.extract",
+            1797379200,
+        )
+    )
     context = [asdict(row) for row in store.recall("orders input", now=1797465600)]
 
 Use stable IDs derived from the original event, not task attempt numbers.
