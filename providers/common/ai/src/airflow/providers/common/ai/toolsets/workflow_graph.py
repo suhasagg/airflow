@@ -118,7 +118,7 @@ class WorkflowGraphToolset(AirflowToolset):
             current = queue.popleft()
             if distances[current] >= depth:
                 continue
-            neighbors = []
+            neighbors: list[tuple[str, WorkflowRelationship]] = []
             if direction in ("downstream", "both"):
                 neighbors.extend((edge.target, edge) for edge in self._outgoing[current])
             if direction in ("upstream", "both"):

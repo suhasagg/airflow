@@ -35,7 +35,9 @@ def relationships():
 
 @pytest.fixture
 def graph(relationships):
-    return WorkflowGraphToolset(nodes=["extract", "asset", "transform", "unrelated"], relationships=relationships)
+    return WorkflowGraphToolset(
+        nodes=["extract", "asset", "transform", "unrelated"], relationships=relationships
+    )
 
 
 @pytest.mark.parametrize(
@@ -78,18 +80,21 @@ def test_snapshot_identity_is_order_independent(graph, relationships):
 
 
 @pytest.mark.parametrize(
-    "kwargs",
+    ("kwargs", "match"),
     [
-        {"nodes": [], "relationships": []},
-        {"nodes": [""], "relationships": []},
-        {"nodes": ["a"], "relationships": [WorkflowRelationship("a", "b", "produces")]},
-        {"nodes": ["a"], "relationships": [WorkflowRelationship("a", "a", "")]},
-        {"nodes": ["a"], "relationships": [], "max_nodes": 0},
-        {"nodes": ["a"], "relationships": [], "max_edges": 0},
+        ({"nodes": [], "relationships": []}, "non-empty qualified node"),
+        ({"nodes": [""], "relationships": []}, "non-empty qualified node"),
+        (
+            {"nodes": ["a"], "relationships": [WorkflowRelationship("a", "b", "produces")]},
+            "endpoint must occur",
+        ),
+        ({"nodes": ["a"], "relationships": [WorkflowRelationship("a", "a", "")]}, "relationship type"),
+        ({"nodes": ["a"], "relationships": [], "max_nodes": 0}, "limits must be positive"),
+        ({"nodes": ["a"], "relationships": [], "max_edges": 0}, "limits must be positive"),
     ],
 )
-def test_invalid_snapshot(kwargs):
-    with pytest.raises(ValueError):
+def test_invalid_snapshot(kwargs, match):
+    with pytest.raises(ValueError, match=match):
         WorkflowGraphToolset(**kwargs)
 
 
