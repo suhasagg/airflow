@@ -30,11 +30,7 @@ from airflow.providers.common.ai.utils.failure_diagnosis import (
 
 @pytest.fixture
 def evidence():
-    return [
-        IncidentEvidence(
-            evidence_id="e1", source="extract", kind="task_log", text="Input not found."
-        )
-    ]
+    return [IncidentEvidence(evidence_id="e1", source="extract", kind="task_log", text="Input not found.")]
 
 
 @pytest.fixture
@@ -71,9 +67,7 @@ def test_duplicate_citations_rejected(evidence):
 )
 def test_prompt_limits(evidence, task_id, max_characters, error):
     with pytest.raises(ValueError, match=error):
-        build_diagnosis_prompt(
-            task_id=task_id, evidence=evidence, max_characters=max_characters
-        )
+        build_diagnosis_prompt(task_id=task_id, evidence=evidence, max_characters=max_characters)
 
 
 def test_valid_diagnosis(diagnosis, evidence):

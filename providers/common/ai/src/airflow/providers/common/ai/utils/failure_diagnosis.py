@@ -75,9 +75,7 @@ def build_diagnosis_prompt(
     return prompt
 
 
-def validate_diagnosis(
-    diagnosis: FailureDiagnosis, evidence: Sequence[IncidentEvidence]
-) -> FailureDiagnosis:
+def validate_diagnosis(diagnosis: FailureDiagnosis, evidence: Sequence[IncidentEvidence]) -> FailureDiagnosis:
     """Reject unknown citations and require escalation for an uncited result."""
     available = {item.evidence_id for item in evidence}
     if not set(diagnosis.evidence_ids) <= available:
