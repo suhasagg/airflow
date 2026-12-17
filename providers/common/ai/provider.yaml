@@ -48,6 +48,7 @@ integrations:
     external-doc-url: https://airflow.apache.org/docs/apache-airflow-providers-common-ai/
     how-to-guide:
       - /docs/apache-airflow-providers-common-ai/operators/agent.rst
+      - /docs/apache-airflow-providers-common-ai/operators/a2a.rst
       - /docs/apache-airflow-providers-common-ai/operators/llm.rst
       - /docs/apache-airflow-providers-common-ai/operators/llm_batch.rst
       - /docs/apache-airflow-providers-common-ai/operators/llm_file_analysis.rst
@@ -98,6 +99,9 @@ hooks:
       - airflow.providers.common.ai.hooks.pydantic_ai
       - airflow.providers.common.ai.hooks.ollama
       - airflow.providers.common.ai.hooks.lmstudio
+  - integration-name: Common AI
+    python-modules:
+      - airflow.providers.common.ai.hooks.a2a
   - integration-name: MCP Server
     python-modules:
       - airflow.providers.common.ai.hooks.mcp
@@ -603,6 +607,7 @@ operators:
   - integration-name: Common AI
     python-modules:
       - airflow.providers.common.ai.operators.agent
+      - airflow.providers.common.ai.operators.a2a
       - airflow.providers.common.ai.operators.llm
       - airflow.providers.common.ai.operators.llm_batch
       - airflow.providers.common.ai.operators.llm_file_analysis
@@ -620,6 +625,7 @@ triggers:
   - integration-name: Common AI
     python-modules:
       - airflow.providers.common.ai.triggers.llm_batch
+      - airflow.providers.common.ai.triggers.a2a
 
 toolsets:
   - integration-name: Common AI

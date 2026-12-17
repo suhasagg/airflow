@@ -28,13 +28,17 @@ public Agent Card must advertise that same endpoint. Redirects are disabled.
     from airflow.providers.common.ai.operators.a2a import A2AAgentOperator
 
     send = A2AAgentOperator(
-        task_id="send", a2a_conn_id="external_agent",
-        prompt="Summarize this approved sample", retries=0,
+        task_id="send",
+        a2a_conn_id="external_agent",
+        prompt="Summarize this approved sample",
+        retries=0,
     )
 
     monitor = A2AAgentOperator(
-        task_id="monitor", a2a_conn_id="external_agent",
-        remote_task_id="known-remote-task-id", retries=2,
+        task_id="monitor",
+        a2a_conn_id="external_agent",
+        remote_task_id="known-remote-task-id",
+        retries=2,
     )
 
 The trigger polls an existing task and returns control to the worker when

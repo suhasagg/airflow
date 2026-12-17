@@ -32,6 +32,7 @@ def get_provider_info():
                 "external-doc-url": "https://airflow.apache.org/docs/apache-airflow-providers-common-ai/",
                 "how-to-guide": [
                     "/docs/apache-airflow-providers-common-ai/operators/agent.rst",
+                    "/docs/apache-airflow-providers-common-ai/operators/a2a.rst",
                     "/docs/apache-airflow-providers-common-ai/operators/llm.rst",
                     "/docs/apache-airflow-providers-common-ai/operators/llm_batch.rst",
                     "/docs/apache-airflow-providers-common-ai/operators/llm_file_analysis.rst",
@@ -99,6 +100,7 @@ def get_provider_info():
                     "airflow.providers.common.ai.hooks.lmstudio",
                 ],
             },
+            {"integration-name": "Common AI", "python-modules": ["airflow.providers.common.ai.hooks.a2a"]},
             {"integration-name": "MCP Server", "python-modules": ["airflow.providers.common.ai.hooks.mcp"]},
             {
                 "integration-name": "LangChain",
@@ -484,6 +486,7 @@ def get_provider_info():
                 "integration-name": "Common AI",
                 "python-modules": [
                     "airflow.providers.common.ai.operators.agent",
+                    "airflow.providers.common.ai.operators.a2a",
                     "airflow.providers.common.ai.operators.llm",
                     "airflow.providers.common.ai.operators.llm_batch",
                     "airflow.providers.common.ai.operators.llm_file_analysis",
@@ -503,7 +506,10 @@ def get_provider_info():
         "triggers": [
             {
                 "integration-name": "Common AI",
-                "python-modules": ["airflow.providers.common.ai.triggers.llm_batch"],
+                "python-modules": [
+                    "airflow.providers.common.ai.triggers.llm_batch",
+                    "airflow.providers.common.ai.triggers.a2a",
+                ],
             }
         ],
         "task-decorators": [
