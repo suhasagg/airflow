@@ -34,10 +34,16 @@ class A2AAgentOperator(BaseOperator):
     template_fields = ("a2a_conn_id", "prompt", "remote_task_id")
 
     def __init__(
-        self, *, a2a_conn_id: str, prompt: str | None = None,
-        remote_task_id: str | None = None, poll_interval: int = 30,
-        timeout: int = 3600, request_timeout: float = 15,
-        cancel_on_timeout: bool = False, **kwargs: Any,
+        self,
+        *,
+        a2a_conn_id: str,
+        prompt: str | None = None,
+        remote_task_id: str | None = None,
+        poll_interval: int = 30,
+        timeout: int = 3600,
+        request_timeout: float = 15,
+        cancel_on_timeout: bool = False,
+        **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
         if poll_interval < 1 or timeout < 1 or request_timeout <= 0:
@@ -85,9 +91,7 @@ class A2AAgentOperator(BaseOperator):
             timeout=timedelta(seconds=self.timeout + self.request_timeout + 5),
         )
 
-    def execute_complete(
-        self, context: Any, event: dict[str, Any], remote_task_id: str
-    ) -> dict[str, Any]:
+    def execute_complete(self, context: Any, event: dict[str, Any], remote_task_id: str) -> dict[str, Any]:
         if event.get("task_id") != remote_task_id or event.get("state") != "completed":
             raise ValueError("A2A task did not complete successfully.")
         result = A2AHook(self.a2a_conn_id, self.request_timeout).get_task(remote_task_id)

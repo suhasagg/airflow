@@ -33,7 +33,9 @@ def test_send_contract():
             "message/send",
             {
                 "message": {
-                    "kind": "message", "role": "user", "messageId": "m1",
+                    "kind": "message",
+                    "role": "user",
+                    "messageId": "m1",
                     "parts": [{"kind": "text", "text": "summarize"}],
                 },
                 "configuration": {"blocking": False},
@@ -71,8 +73,12 @@ def test_reattach_defers_without_resubmitting():
 @pytest.mark.asyncio
 async def test_trigger_completion():
     trigger = A2ATaskTrigger(
-        a2a_conn_id="remote", remote_task_id="t1", poll_interval=1,
-        deadline=9999999999, request_timeout=1, cancel_on_timeout=False,
+        a2a_conn_id="remote",
+        remote_task_id="t1",
+        poll_interval=1,
+        deadline=9999999999,
+        request_timeout=1,
+        cancel_on_timeout=False,
     )
     result = {"kind": "task", "id": "t1", "status": {"state": "completed"}}
     with patch.object(A2AHook, "get_task", autospec=True, return_value=result):

@@ -31,8 +31,14 @@ class A2ATaskTrigger(BaseTrigger):
     """Poll until completion, failure, input required or a serialized deadline."""
 
     def __init__(
-        self, *, a2a_conn_id: str, remote_task_id: str, poll_interval: int,
-        deadline: float, request_timeout: float, cancel_on_timeout: bool,
+        self,
+        *,
+        a2a_conn_id: str,
+        remote_task_id: str,
+        poll_interval: int,
+        deadline: float,
+        request_timeout: float,
+        cancel_on_timeout: bool,
     ) -> None:
         super().__init__()
         self.a2a_conn_id = a2a_conn_id

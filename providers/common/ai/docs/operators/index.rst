@@ -55,6 +55,9 @@ to pick the one that fits your use case:
    * - Call one known tool on an MCP server, with no model
      - :class:`~airflow.providers.common.ai.operators.mcp.MCPToolOperator`
      - *(no decorator)*
+   * - Send a task to a remote A2A 0.3.0 agent and wait for it in deferrable mode
+     - :class:`~airflow.providers.common.ai.operators.a2a.A2AAgentOperator`
+     - *(no decorator)*
    * - Parse files (PDF, DOCX, CSV, etc.) into document dicts for embedding
      - :class:`~airflow.providers.common.ai.operators.document_loader.DocumentLoaderOperator`
      - *(no decorator)*
