@@ -151,9 +151,7 @@ class TestValidateExtractedOutputStructuredSuccess:
         }
         spec = build_output_spec(list[StrictEvent] if wrapped else StrictEvent)
         payload = {"response": [event]} if wrapped else event
-        outcome = validate_extracted_output(
-            ExtractedOutput(kind="json_text", text=json.dumps(payload)), spec
-        )
+        outcome = validate_extracted_output(ExtractedOutput(kind="json_text", text=json.dumps(payload)), spec)
 
         assert outcome.ok is True
         assert outcome.value == ([event] if wrapped else event)
