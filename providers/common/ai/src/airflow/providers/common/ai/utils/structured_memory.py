@@ -32,6 +32,8 @@ MemoryKind = Literal["semantic", "episodic", "procedural"]
 
 @dataclass(frozen=True)
 class MemoryRecord:
+    """One stored memory with its kind, source and optional expiry."""
+
     record_id: str
     kind: MemoryKind
     text: str
@@ -80,9 +82,13 @@ class SqliteStructuredMemory:
         if record.expires_at is not None and record.expires_at <= record.created_at:
             raise ValueError("Expiry must be later than creation.")
         values = (
-            self.namespace, record.record_id, record.kind,
-            mask_secrets(record.text), mask_secrets(record.source),
-            record.created_at, record.expires_at,
+            self.namespace,
+            record.record_id,
+            record.kind,
+            mask_secrets(record.text),
+            mask_secrets(record.source),
+            record.created_at,
+            record.expires_at,
         )
         with closing(self._connect()) as conn, conn:
             conn.execute(

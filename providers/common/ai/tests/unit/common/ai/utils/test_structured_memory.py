@@ -61,15 +61,22 @@ def test_ranking(tmp_path, record):
     assert store.recall("orders", now=160) == [second, record]
 
 
-@pytest.mark.parametrize("kwargs", [{"record_id": ""}, {"kind": "other"}, {"expires_at": 100}])
-def test_invalid_records(tmp_path, record, kwargs):
+@pytest.mark.parametrize(
+    ("kwargs", "match"),
+    [
+        ({"record_id": ""}, "must not be empty"),
+        ({"kind": "other"}, "Invalid memory kind"),
+        ({"expires_at": 100}, "Expiry must be later"),
+    ],
+)
+def test_invalid_records(tmp_path, record, kwargs, match):
     store = SqliteStructuredMemory(tmp_path / "memory.db", "sales")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=match):
         store.remember(replace(record, **kwargs))
 
 
-@pytest.mark.parametrize("query,limit", [("", 1), ("orders", 0), ("orders", 101)])
+@pytest.mark.parametrize(("query", "limit"), [("", 1), ("orders", 0), ("orders", 101)])
 def test_invalid_query(tmp_path, query, limit):
     store = SqliteStructuredMemory(tmp_path / "memory.db", "sales")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="limit from 1 to 100"):
         store.recall(query, now=100, limit=limit)
