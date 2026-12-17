@@ -55,6 +55,9 @@ to pick the one that fits your use case:
    * - Call one known tool on an MCP server, with no model
      - :class:`~airflow.providers.common.ai.operators.mcp.MCPToolOperator`
      - *(no decorator)*
+   * - Gate a candidate agent configuration on held-out predictions against a baseline
+     - :class:`~airflow.providers.common.ai.operators.agent_evaluation.AgentCandidateEvaluationOperator`
+     - *(no decorator)*
    * - Parse files (PDF, DOCX, CSV, etc.) into document dicts for embedding
      - :class:`~airflow.providers.common.ai.operators.document_loader.DocumentLoaderOperator`
      - *(no decorator)*
