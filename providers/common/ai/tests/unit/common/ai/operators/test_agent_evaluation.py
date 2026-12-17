@@ -72,9 +72,7 @@ def test_cost_limit(inputs):
     with pytest.raises(ValueError, match="cost measurement"):
         evaluate_candidate(**inputs)
     assert evaluate_candidate(**inputs, candidate_cost=1.0)["passed"] is True
-    assert evaluate_candidate(**inputs, candidate_cost=1.1)["rejection_reasons"] == [
-        "cost_limit_exceeded"
-    ]
+    assert evaluate_candidate(**inputs, candidate_cost=1.1)["rejection_reasons"] == ["cost_limit_exceeded"]
 
 
 @pytest.mark.parametrize("cost", [-1.0, float("nan"), float("inf")])
@@ -84,18 +82,18 @@ def test_invalid_cost(inputs, cost):
 
 
 @pytest.mark.parametrize(
-    "kwargs",
+    ("kwargs", "match"),
     [
-        {"min_accuracy_gain": -0.1},
-        {"min_accuracy_gain": 1.1},
-        {"min_accuracy_gain": float("nan")},
-        {"max_regressions": -1},
-        {"max_candidate_cost": -1.0},
-        {"max_candidate_cost": float("inf")},
+        ({"min_accuracy_gain": -0.1}, "min_accuracy_gain"),
+        ({"min_accuracy_gain": 1.1}, "min_accuracy_gain"),
+        ({"min_accuracy_gain": float("nan")}, "min_accuracy_gain"),
+        ({"max_regressions": -1}, "max_regressions"),
+        ({"max_candidate_cost": -1.0}, "max_candidate_cost"),
+        ({"max_candidate_cost": float("inf")}, "max_candidate_cost"),
     ],
 )
-def test_invalid_policy(kwargs):
-    with pytest.raises(ValueError):
+def test_invalid_policy(kwargs, match):
+    with pytest.raises(ValueError, match=match):
         EvaluationPolicy(**kwargs)
 
 
